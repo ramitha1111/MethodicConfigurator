@@ -25,7 +25,7 @@ jobs:
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && !github.event.pull_request) || github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.os }}
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         os:
           - ${{ vars.UBUNTU_RUNNER || 'ubuntu-latest' }}
